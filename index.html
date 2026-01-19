@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>连连看</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="hud">
+        <div class="hud__left">
+          <div class="pill">
+            <span class="pill__label">关卡</span>
+            <span class="pill__value" id="hudLevel">1</span>
+            <span class="pill__sep">/</span>
+            <span class="pill__total">10</span>
+          </div>
+        </div>
+
+        <div class="hud__center">
+          <div class="compass" aria-label="本关对齐方向">
+            <div class="compass__ring"></div>
+            <div class="compass__arrow" id="hudGravityArrow"></div>
+            <div class="compass__label" id="hudGravityText">向下</div>
+          </div>
+        </div>
+
+        <div class="hud__right">
+          <div class="pill" aria-label="倒计时">
+            <div id="hudTimerBar" class="pill__progress"></div>
+            <span class="pill__label">时间</span>
+            <span class="pill__value" id="hudTimerText">0:00</span>
+          </div>
+          <div class="pill pill--muted">
+            <span class="pill__label">剩余</span>
+            <span class="pill__value" id="hudRemaining">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div class="boardWrap" id="boardWrap">
+          <svg class="linkOverlay" id="linkOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path id="linkPath" d="" />
+          </svg>
+          <div class="board" id="board" aria-label="棋盘"></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="btnHint" type="button">提示</button>
+          <button class="btn" id="btnShuffle" type="button">洗牌</button>
+          <button class="btn btn--ghost" id="btnRestart" type="button">重开本关</button>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </main>
+
+      <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modal__title" id="modalTitle">连连看</div>
+          <div class="modal__body" id="modalBody"></div>
+          <div class="modal__actions">
+            <button class="btn" id="modalPrimary" type="button">开始</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

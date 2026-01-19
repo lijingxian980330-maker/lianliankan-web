@@ -1,0 +1,9 @@
+{
+  "name": "lianliankan-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node ./tests/run-tests.js",
+    "serve": "npx http-server -p 8080 -c-1"
+  }
+}
